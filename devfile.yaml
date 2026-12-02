@@ -1,0 +1,31 @@
+schemaVersion: 2.2.2
+metadata:
+  name: quarkus-quickstart
+components:
+  - name: tools
+    container:
+      image: quay.io/rh_ee_jablair/udi:ubi-quarkus-latest
+      env:
+        - name: QUARKUS_HTTP_HOST
+          value: 0.0.0.0
+      endpoints:
+        - exposure: none
+          name: debug
+          protocol: tcp
+          targetPort: 5005
+        - exposure: public
+          name: hello-greeting
+          protocol: https
+          targetPort: 8080
+          path: /hello/greeting/devspaces-user
+      volumeMounts:
+        - name: m2
+          path: /home/user/.m2
+      cpuLimit: '4'
+      cpuRequest: '1'
+      memoryLimit: 8G
+      memoryRequest: 4G
+      mountSources: true
+  - name: m2
+    volume:
+      size: 1G
