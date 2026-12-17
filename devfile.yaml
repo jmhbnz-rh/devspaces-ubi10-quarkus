@@ -4,7 +4,9 @@ metadata:
 components:
   - name: tools
     container:
-      image: quay.io/rh_ee_jablair/udi:hi-quarkus-latest
+      image: registry.access.redhat.com/hi/openjdk:latest-builder
+      command: ["tail", "-f", "/dev/null"]
+      mountSources: true
       env:
         - name: QUARKUS_HTTP_HOST
           value: 0.0.0.0
@@ -18,14 +20,3 @@ components:
           protocol: https
           targetPort: 8080
           path: /hello/greeting/devspaces-user
-      volumeMounts:
-        - name: m2
-          path: /home/user/.m2
-      cpuLimit: '4'
-      cpuRequest: '1'
-      memoryLimit: 8G
-      memoryRequest: 4G
-      mountSources: true
-  - name: m2
-    volume:
-      size: 1G
